@@ -1,0 +1,370 @@
+\pdfmapfile{+SourceSansThree.map}
+\documentclass[10pt,a4paper]{article}
+\usepackage[top=19mm,bottom=20mm,left=19mm,right=19mm,headheight=14pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{newtxtext,newtxmath,graphicx,booktabs,amsmath,xcolor,microtype,fancyhdr,caption,titlesec,cite}
+\usepackage[scale=.94]{sourcesans}
+\usepackage{hyperref}
+\urlstyle{same}
+\definecolor{ink}{HTML}{173B48}
+\definecolor{muted}{HTML}{53616A}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Ancient protein duplications constrain the tempo of pre-LUCA evolution},pdfauthor={Haziq Moinudeen; Alp Duygu}}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\small\color{muted} Moinudeen \& Duygu}\rhead{\sffamily\small\color{muted} Research communication / Preprint}\rfoot{\sffamily\small\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\columnsep}{7mm}
+\captionsetup{font=small,labelfont={bf,sf},skip=7pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+\setcounter{secnumdepth}{0}\emergencystretch=2em
+\begin{document}
+\twocolumn[
+\begin{@twocolumnfalse}
+\thispagestyle{empty}
+{\sffamily\small\bfseries\color{ink} RESEARCH COMMUNICATION}\hfill{\sffamily\small\color{muted} PREPRINT}\par
+\vspace{4pt}{\color{ink}\hrule height 1pt}\vspace{11pt}
+{\sffamily\fontsize{25}{28}\selectfont\bfseries Ancient protein duplications constrain the tempo of pre-LUCA evolution\par}
+\vspace{9pt}{\sffamily\large Haziq Moinudeen\textsuperscript{1}, Alp Duygu\textsuperscript{2,*}\par}
+\vspace{5pt}{\small\color{muted}\textsuperscript{1} UCL Elizabeth Garrett Anderson Institute for Women’s Health, 84--86 Chenies Mews, London WC1E 6HU, United Kingdom.\par
+\textsuperscript{2} UCL Department of Chemistry, Christopher Ingold Building, 20 Gordon Street, London WC1H 0AJ, United Kingdom.\par
+\textsuperscript{*} Correspondence: \href{mailto:alp.duygu.25@ucl.ac.uk}{alp.duygu.25@ucl.ac.uk}\par}
+\vspace{4pt}
+\section{Abstract}\label{abstract}
+
+Ancient protein duplications preserve a molecular record of evolutionary divergence preceding the last universal common ancestor (LUCA), providing an opportunity to constrain the tempo of early protein evolution independently of molecular-clock dating. Here, we quantify ancestral molecular divergence relative to subsequent evolution across five ancient protein paralogue pairs using homogeneous and site-heterogeneous amino acid substitution models. Under models selected by held-out predictive performance, mean ancestral divergence ranged from 8.2\% to 115.5\% of subsequent divergence. Elongation factors EF-Tu and EF-G exhibited the greatest relative ancestral divergence under every model examined, with a selected estimate of 115.5\% (conditional 95\% interval: 71.6--201.7\%). Assuming protein duplication at 4.33 Ga and LUCA at 4.20 Ga, the inferred molecular distances require mean ancestral substitution rates between 2.7 and 37.3 times their respective subsequent rates. For the elongation factors, introducing a 50 or 100 million-year interval preceding duplication increases this requirement to 60.6- and 161.6-fold, respectively. Even a duplication coinciding with Earth's formation would require a 14.3-fold acceleration to accommodate a LUCA age of 4.20 Ga. These findings establish quantitative relationships between ancestral molecular divergence, evolutionary duration and substitution rate, providing constraints on the evolutionary histories compatible with a Hadean LUCA.
+
+\textbf{Keywords:} Last universal common ancestor; ancient protein duplications; molecular evolution; substitution rates; Hadean; phylogenetics; site-heterogeneous models.
+
+\vspace{5pt}{\color{ink}\hrule height .5pt}\vspace{10pt}
+\end{@twocolumnfalse}]
+\section{Introduction}\label{introduction}
+
+Reconstructing the earliest stages of biological evolution remains a fundamental challenge in evolutionary biology. Although the geological record provides chronological constraints on planetary formation and the emergence of cellular life, the evolutionary history preceding the last universal common ancestor (LUCA) is largely inaccessible through direct palaeontological observation. Molecular phylogenetics has therefore become central to reconstructing both the chronology and biological characteristics of early life \cite{feng,betts,moody}. Recent divergence-time analyses have placed LUCA within the Hadean eon, with Moody et al.~estimating its age at approximately 4.2 billion years ago (Ga) \cite{moody}. Given that Earth formed approximately 4.54 Ga \cite{patterson}, such chronologies imply that the emergence of life and the subsequent evolution of the molecular machinery inherited by LUCA occurred within a comparatively restricted interval of planetary history.
+
+LUCA, however, represents neither the origin of life nor the beginning of protein evolution. Reconstructions of its ancestral gene repertoire indicate that LUCA possessed established systems of genetic information processing, translation and cellular metabolism \cite{moody,weiss}. The evolutionary origins of several components of this molecular machinery can be traced to gene duplication events that preceded the divergence of Bacteria and Archaea. These ancient duplications preserve a distinctive record of pre-LUCA evolution: whereas phylogenies of individual universally conserved proteins principally describe diversification subsequent to LUCA, phylogenies incorporating ancient paralogues additionally retain information about molecular divergence preceding it.
+
+The phylogenetic utility of ancient protein duplications was recognised in seminal studies by Gogarten et al.~and Iwabe et al., who independently employed paralogous protein families to investigate the root of the universal tree of life \cite{gogarten,iwabe}. Subsequent analyses extended this approach through expanded taxonomic sampling of translational elongation factors and the incorporation of ancient duplications within aminoacyl-tRNA synthetases \cite{baldauf,brown}. Ancient paralogues have also been employed to compare relative rates of protein evolution among the primary cellular lineages, exploiting the ancestral reference points provided by reciprocally rooted phylogenies \cite{kollman}. More recently, pre-LUCA duplications have been incorporated into molecular-clock analyses to constrain the absolute chronology of early cellular evolution \cite{moody}.
+
+The extensive evolutionary distances separating ancient paralogues nevertheless present challenges for phylogenetic inference. Over prolonged evolutionary intervals, repeated substitutions at individual sequence positions obscure the relationship between observed sequence differences and accumulated molecular divergence. Furthermore, biochemical and structural constraints impose heterogeneous amino acid preferences across protein sites, which are incompletely represented by conventional site-homogeneous substitution models \cite{le2008,lartillot}. Site-heterogeneous profile mixture models accommodate this variation and can improve the representation of sequence saturation and the reliability of deep phylogenetic inference \cite{lartillot,mixture,lartillot2007}. The inferred magnitude of ancestral molecular divergence may consequently depend on the substitution process assumed during branch-length estimation.
+
+An important distinction exists between estimating the absolute chronology of early evolution and quantifying the molecular divergence that must be accommodated within that chronology. Phylogenetic branch lengths represent expected substitutions per site rather than elapsed geological time. For ancient protein duplications, the molecular distance separating paralogous lineages at LUCA can therefore be compared with the divergence accumulated subsequently, without assigning absolute ages to either the duplication or LUCA. Combining these relative molecular distances with alternative chronological assumptions permits the mean ancestral substitution rates required by those assumptions to be calculated. This provides a complementary perspective to molecular-clock dating, in which evolutionary duration and substitution rate are jointly inferred.
+
+Here, we quantify relative ancestral molecular divergence across five ancient protein paralogue pairs associated with translation, protein targeting and energy conversion. We examine the sensitivity of inferred ancestral distances to substitution-model specification using a series of site-heterogeneous profile mixture models, with primary models selected according to held-out predictive performance. We subsequently evaluate the evolutionary rate requirements associated with alternative duplication and LUCA ages, including the consequences of evolutionary intervals preceding protein duplication. By establishing the relationship between ancestral molecular divergence, evolutionary duration and substitution rate, we seek to characterise the tempo of protein evolution required by proposed Hadean chronologies.
+
+\section{Results}\label{results}
+
+\subsection{Ancient protein duplications preserve extensive pre-LUCA molecular divergence}\label{ancient-protein-duplications-preserve-extensive-pre-luca-molecular-divergence}
+
+To quantify the extent of molecular evolution preceding the last universal common ancestor (LUCA), we examined five ancient protein duplications spanning components of the translational, protein-targeting and energy-conversion machinery: elongation factors EF-Tu and EF-G, tyrosyl- and tryptophanyl-tRNA synthetases (TyrRS/TrpRS), the signal recognition particle and its receptor (SRP/SR), ATP synthase paralogues, and leucyl- and valyl-tRNA synthetases (LeuRS/ValRS). In each system, both paralogous lineages contain bacterial and archaeal representatives, consistent with their divergence preceding LUCA.
+
+For each protein pair, we estimated mean ancestral divergence as half the phylogenetic distance separating the two paralogues at LUCA. This quantity is invariant to the position of the duplication event along the connecting edge. We normalised this distance against the mean divergence accumulated between the corresponding ancestral nodes and their extant descendants, thereby obtaining a dimensionless measure of pre-LUCA molecular divergence relative to subsequent evolution (Fig.~\ref{fig:one}a).
+
+Under the homogeneous LG substitution model, relative ancestral divergence ranged from 8.1\% to 71.2\% across the five protein pairs. EF-Tu/EF-G exhibited the greatest relative ancestral divergence, followed by SRP/SR (18.4\%), TyrRS/TrpRS (15.8\%), ATP synthase (11.0\%) and LeuRS/ValRS (8.1\%). Thus, even under a homogeneous substitution model, the elongation factors retain evidence of ancestral molecular divergence approaching three-quarters of that accumulated over their subsequent evolutionary history.
+
+\subsection{Site-heterogeneous substitution models reveal greater ancestral divergence in elongation factors}\label{site-heterogeneous-substitution-models-reveal-greater-ancestral-divergence-in-elongation-factors}
+
+Given the depth of these evolutionary divergences, we investigated the sensitivity of ancestral distance estimates to substitution-model specification. Branch lengths were independently reoptimised under four site-heterogeneous profile mixture models (C10, C20, C40 and C60), yielding a comparative panel of 25 phylogenetic fits.
+
+All four mixture models improved held-out predictive likelihood relative to LG across all five protein systems. C60 achieved the highest predictive likelihood for EF-Tu/EF-G, SRP/SR, ATP synthase and LeuRS/ValRS, whereas C40 marginally outperformed C60 for TyrRS/TrpRS. The selected models improved held-out predictive log-likelihood by 2.95--3.83 natural log units per alignment site relative to LG (Supplementary Tables S30--S33).
+
+The effect of improved model fit on relative ancestral divergence differed markedly between protein systems (Fig.~\ref{fig:one}b). In EF-Tu/EF-G, the estimated ancestral divergence increased from 71.2\% under LG to 115.5\% under C60, representing a 62.2\% increase in the inferred ratio. By contrast, the corresponding estimate for ATP synthase decreased from 11.0\% to 9.5\%. Improved accommodation of site-specific amino acid preferences therefore did not uniformly increase estimates of relative ancestral divergence.
+
+Under the best-predicting models, relative ancestral divergence reached 115.5\% for EF-Tu/EF-G, 19.9\% for TyrRS/TrpRS, 19.0\% for SRP/SR, 9.5\% for ATP synthase and 8.2\% for LeuRS/ValRS (Fig.~\ref{fig:one}c). The elongation factors exhibited approximately 5.8 times the relative ancestral divergence of the next highest-ranking protein pair and retained the greatest estimate under every substitution model examined.
+
+Conditional site-resampling intervals further distinguished the elongation factors from the remaining protein systems. The central 95\% interval for EF-Tu/EF-G extended from 71.6\% to 201.7\%, whereas the upper bounds for TyrRS/TrpRS, SRP/SR, ATP synthase and LeuRS/ValRS were 35.3\%, 27.7\%, 21.6\% and 13.5\%, respectively. Although the elongation-factor interval encompasses equal ancestral and subsequent divergence, its lower bound exceeds the upper bounds of all four comparison systems.
+
+\subsection{Extensive ancestral divergence persists across alternative phylogenetic and alignment configurations}
+
+Restricting the EF-Tu/EF-G analysis to 115 structurally corresponding sites increased relative ancestral divergence from 71.2\% to 78.4\% under LG, from 93.6\% to 111.3\% under C20, and from 115.5\% to 157.6\% under C60. A more stringent 112-site structural core yielded a comparable C60 estimate of 157.2\%. Independent realignment and subsequent occupancy filtering yielded C60 estimates of 114.1--115.0\%, while matched-taxon sampling and exclusion of potentially misassigned sequences yielded 122.0\% and 120.7\%, respectively.
+
+Systematic exclusion of consecutive alignment regions produced C60 estimates ranging from 77.9\% to 144.9\%. Optimisation on an independently inferred LG topology and a C60 topology constrained to retain the four expected descendant groups yielded estimates of 93.0\% and 98.0\%, respectively. Unconstrained C60 reconstruction recovered the paralogue split but not all four descendant groups, precluding a directly comparable estimate. Collectively, these analyses support extensive ancestral molecular divergence across alternative analytical configurations, although its precise magnitude remains sensitive to alignment composition and phylogenetic topology (Supplementary Table S50).
+
+\subsection{Early LUCA chronologies require accelerated ancestral protein evolution}\label{early-luca-chronologies-require-accelerated-ancestral-protein-evolution}
+
+The molecular distances separating ancient paralogues provide a means of quantifying the evolutionary rates required by alternative early-life chronologies. For a given duplication age and LUCA age, the required mean ancestral substitution rate relative to the subsequent mean rate is determined by the ratio of molecular distances and their corresponding evolutionary durations.
+
+We evaluated this relationship across all five protein systems under alternative LUCA ages, initially assuming a duplication age of 4.33 Ga. Required ancestral substitution rates increased nonlinearly as the assumed age of LUCA approached that of the duplication (Fig.~\ref{fig:two}b).
+
+For EF-Tu/EF-G, a LUCA age of 3.50 Ga required a mean ancestral substitution rate 4.9 times its subsequent mean rate. This requirement increased to 14.0-fold for a LUCA age of 4.00 Ga, 37.3-fold at 4.20 Ga and 165.5-fold at 4.30 Ga.
+
+At an assumed LUCA age of 4.20 Ga, the corresponding 130 Myr interval required mean ancestral substitution rates of 37.3-fold for EF-Tu/EF-G, 6.4-fold for TyrRS/TrpRS, 6.2-fold for SRP/SR, 3.1-fold for ATP synthase and 2.7-fold for LeuRS/ValRS, relative to their respective subsequent rates. Propagating the conditional molecular-divergence intervals yielded a rate requirement of 23.1--65.2-fold for the elongation factors under this chronology (Supplementary Table S45).
+
+These requirements were not restricted to site-heterogeneous substitution models. Under LG, the same chronology required a 23.0-fold acceleration in elongation-factor evolution.
+
+\subsection{Delays preceding protein duplication substantially increase evolutionary rate requirements}\label{delays-preceding-protein-duplication-substantially-increase-evolutionary-rate-requirements}
+
+The preceding calculations assume that the entire interval between an illustrative starting age and LUCA was available for divergence of the duplicated proteins. However, the emergence of the ancestral protein and its duplication must precede the accumulation of divergence between its daughter lineages. Any interval preceding duplication therefore reduces the time available for the observed ancestral molecular evolution (Fig.~\ref{fig:two}a).
+
+For an illustrative starting age of 4.33 Ga and a LUCA age of 4.20 Ga, introducing delays of 25, 50 and 100 Myr before duplication reduced the available evolutionary interval from 130 Myr to 105, 80 and 30 Myr, respectively. The corresponding mean rate requirements for EF-Tu/EF-G increased from 37.3-fold to 46.2-, 60.6- and 161.6-fold.
+
+This temporal compression affected all five protein systems. A 50 Myr delay increased the required mean ancestral substitution rates to 10.5-fold for TyrRS/TrpRS, 10.0-fold for SRP/SR, 5.0-fold for ATP synthase and 4.3-fold for LeuRS/ValRS. With a 100 Myr delay, the corresponding requirements increased to 27.9-, 26.7-, 13.3- and 11.5-fold.
+
+To characterise the joint dependence of these requirements on duplication and LUCA ages, we evaluated the relative ancestral substitution rate across a two-dimensional chronological landscape for each protein system (Fig.~\ref{fig:two}c). The elongation factors consistently imposed the greatest rate requirements across the chronologically valid parameter space.
+
+Conversely, assuming a LUCA age of 4.20 Ga, even a tenfold acceleration in mean elongation-factor substitution rate would require approximately 485 Myr of preceding divergence, placing the duplication at 4.685 Ga, before the formation of Earth. A duplication coinciding with Earth's formation at approximately 4.54 Ga would itself require a 14.3-fold acceleration, whereas a 50-fold acceleration would place the duplication at approximately 4.297 Ga.
+
+The magnitude of the molecular divergence preserved in ancient protein paralogues thus places quantitative constraints on the combinations of evolutionary duration and substitution rate compatible with proposed Hadean chronologies.
+
+\begin{figure*}[p]\centering\includegraphics[width=\textwidth,height=.78\textheight,keepaspectratio]{../figures/figure1.png}\caption{\textbf{Relative ancestral divergence across five ancient protein systems.} (a) Schematic duplication genealogy and definition of the relative distance $R$. (b) All-column branch-length fits under LG and LG-based profile mixtures C10--C60. (c) Selected-model estimates and conditional 95\% site-resampling intervals. The dashed line denotes equal ancestral and subsequent divergence. Both quantitative panels use logarithmic axes.}\label{fig:one}\end{figure*}
+\begin{figure*}[p]\centering\includegraphics[width=\textwidth,height=.78\textheight,keepaspectratio]{../figures/figure2.png}\caption{\textbf{Chronological requirements of ancestral protein divergence.} (a) Illustrative 4.33 Ga starting age, 50 Myr pre-duplication delay and 4.20 Ga LUCA. (b) Selected-model rate ratios as a function of assumed LUCA age for duplication at 4.33 Ga; logarithmic ordinate. (c) Joint dependence on duplication and LUCA ages, using a common colour scale. Hatched regions indicate nonpositive ancestral intervals. Curves and maps show point estimates; conditional uncertainty is reported separately.}\label{fig:two}\end{figure*}
+\clearpage
+\section{Discussion}\label{discussion}
+
+Ancient protein duplications preserve a record of molecular evolution preceding LUCA. Across the five protein systems examined here, elongation factors consistently exhibited the greatest relative ancestral divergence, irrespective of substitution-model specification. Under the selected model, their mean ancestral divergence was comparable to that accumulated subsequently over billions of years. Accommodating this distance between 4.33 and 4.20 Ga requires a 37-fold mean substitution-rate acceleration, rising to approximately 61-fold if 50 Myr is allocated to evolutionary events preceding duplication. The pronounced differences among protein systems suggest that family-specific evolutionary processes may have contributed to this acceleration.
+
+The robustness analyses reinforce the distinction between extensive ancestral divergence and the more specific claim that ancestral divergence exceeded subsequent divergence. Structural restriction increased the ratio under LG, C20 and C60, whereas alternative compatible topologies and some alignment-region deletions reduced the C60 estimate below unity. The conditional interval likewise encompasses equality. Although the unrestricted C60 search did not recover all four expected descendant groups, substantial ancestral divergence persisted across the compatible reconstructions. The predictive advantage of C60 on the complete alignment was not independently established for the shorter structural masks. Nevertheless, the persistence of the signal across models and alternative alignments argues against its exclusive attribution to ambiguously aligned regions.
+
+Elevated mutation rates, relaxed functional constraints and increased reproductive frequency could contribute to ancestral acceleration. Greater mutational input, however, does not necessarily produce a proportional increase in productive molecular divergence. Replication fidelity is subject to evolutionary constraints, and excessive mutation can compromise the maintenance of hereditary information and the retention of adaptive gains \cite{lynch,eigen,gerrish}. Smaller ancestral genomes may have tolerated greater per-site mutation rates, but the diversification of genetically encoded translation machinery required the preservation of established molecular functions alongside the acquisition of new ones.
+
+Gene duplication can relax selective constraints and facilitate functional diversification, as demonstrated experimentally in reconstructed ancestral enzymes \cite{voordeckers}. Povolotskaya and Kondrashov estimated that approximately 98\% of sites in ancient protein families are unavailable for substitution at a given time, although compensatory changes can subsequently permit evolution at most sites \cite{povolotskaya}. Such pervasive instantaneous constraints provide a mechanistic obstacle to rapid divergence. Yet ancestral proteins need not have been structurally rudimentary: reconstructed bacterial EF-Tu proteins exhibit biochemical activity and well-defined protein architecture \cite{gaucher,okafor}. These reconstructions postdate the pre-LUCA duplication and do not establish its selective regime. In our analysis, restricting the alignment to structurally corresponding regions increased relative ancestral divergence under all three models tested, reaching 157.6\% under C60. Explanations based on relaxed constraints must therefore accommodate substantial inferred change within the conserved elongation-factor architecture. Adaptive differentiation of EF-Tu and EF-G may also have accelerated their divergence, although functional transitions can depend on preceding permissive substitutions \cite{ortlund}.
+
+Shorter generation times could accelerate molecular evolution without increasing the substitution rate per generation. However, simpler cellular systems need not reproduce more rapidly. Reduction of the synthetic bacterial genome from approximately 1.08 to 0.53 Mb increased doubling time from approximately 60 to 180 minutes, illustrating the contribution of additional genes to reproductive efficiency \cite{hutchison}. Natural growth conditions also differ from optimised laboratory environments: estimated bacterial doubling times in nature have a median of approximately seven hours, and energy limitation in the deep biosphere can sustain exceptionally slow biomass turnover \cite{gibson,hoehler}. These observations do not establish pre-LUCA generation times, but illustrate why small genomes alone cannot justify assuming exceptionally rapid reproduction.
+
+These mechanisms may act jointly. Under a simplified neutral model, the substitution rate per unit time scales as $\mu f/g$, where $\mu$ is the mutation rate per generation, $f$ the effective neutral fraction and $g$ the generation time. An illustrative threefold increase in mutation rate and twofold increase in neutral fraction would still require approximately tenfold greater reproductive frequency to accommodate the 61-fold rate requirement. Such factors need not vary independently: increased mutational input may compromise fidelity, while inefficient ancestral machinery may limit reproductive capacity. Episodic adaptive acceleration would concentrate the required divergence into still shorter intervals.
+
+Our calculations quantify the rates required by specified chronologies rather than establish an absolute upper bound on ancestral evolution. The earliest history of life is constrained not only by when its molecular machinery existed, but also by the evolutionary processes required to produce it. Ancient protein duplications preserve a quantitative record of this preceding history. Compressing that history into the Hadean does not diminish the molecular divergence that must be explained; it increases the evolutionary rates required to explain it. A chronology of early life must therefore account not only for the age of LUCA, but for the evolutionary capacity of the biosphere that preceded it.
+
+\section{Methods}\label{methods}
+
+\subsection{Protein sequence datasets and phylogenetic reconstruction}\label{protein-sequence-datasets-and-phylogenetic-reconstruction}
+
+Five ancient protein paralogue pairs were examined: elongation factors EF-Tu and EF-G, tyrosyl- and tryptophanyl-tRNA synthetases (TyrRS/TrpRS), the signal recognition particle and its receptor (SRP/SR), ATP synthase paralogues, and leucyl- and valyl-tRNA synthetases (LeuRS/ValRS). Protein sequence alignments and corresponding phylogenetic trees were obtained from the datasets of Moody et al.~\cite{moody}. These protein systems represent ancient duplications for which both paralogous lineages contain bacterial and archaeal representatives, permitting the estimation of molecular divergence preceding the primary cellular split.
+
+The five original phylogenetic trees contained 246 terminal positions each. Following the exclusion of terminals without sequence representation in the corresponding protein alignment, the comparative dataset comprised 833 retained sequences: 197 for EF-Tu/EF-G, 160 for TyrRS/TrpRS, 129 for SRP/SR, 210 for ATP synthase and 137 for LeuRS/ValRS.
+
+Maximum-likelihood branch-length optimisation was performed using IQ-TREE~\cite{iqtree}. Within each protein system, a common unrooted topology was retained across substitution-model comparisons to isolate the effects of model specification on inferred molecular distances. Branch lengths were independently reoptimised for each model using the corresponding amino acid alignment. Alternative topology searches were performed separately as sensitivity analyses. Tree processing and path-length calculations used Biopython~\cite{biopython}.
+
+All molecular distances were expressed in expected amino acid substitutions per site. No temporal calibrations, molecular-clock priors or assumptions concerning the absolute age of LUCA were incorporated into the estimation of these distances.
+
+\subsection{Quantification of relative ancestral divergence}\label{quantification-of-relative-ancestral-divergence}
+
+For each ancient protein duplication, the two paralogous lineages were identified within the corresponding unrooted phylogeny. The ancestral nodes associated with the bacterial--archaeal divergence in each paralogous lineage were connected by an edge of length \(E\), representing the combined molecular divergence accumulated between the duplication event and LUCA (Fig.~\ref{fig:one}a).
+
+Let \(e_1\) and \(e_2\) denote the molecular distances accumulated independently along the two daughter lineages between duplication and LUCA. Their combined divergence is
+
+\[
+E=e_1+e_2.
+\]
+
+The mean ancestral divergence per daughter lineage, \(D_{\mathrm{anc}}\), is therefore
+
+\[
+D_{\mathrm{anc}}
+=\frac{e_1+e_2}{2}
+=\frac{E}{2}.
+\]
+
+Although the individual values of \(e_1\) and \(e_2\) depend on the position of the duplication event along the connecting edge, their mean is invariant to this position. Consequently, estimation of mean ancestral divergence does not require identification of the precise duplication root within the edge or an assumption of equal evolutionary rates between daughter lineages.
+
+Subsequent molecular divergence was quantified by calculating the phylogenetic path length from each retained terminal sequence to its corresponding paralogous ancestral node at LUCA. For a protein pair containing \(N\) retained terminal sequences, mean subsequent divergence was calculated as
+
+\[
+D_{\mathrm{post}}
+=\frac{1}{N}\sum_{i=1}^{N}d_i,
+\]
+
+where \(d_i\) denotes the cumulative branch length connecting terminal sequence \(i\) to its corresponding ancestral node.
+
+Relative ancestral divergence, \(R\), was defined as
+
+\[
+R=\frac{D_{\mathrm{anc}}}{D_{\mathrm{post}}}
+=\frac{E}{2D_{\mathrm{post}}}.
+\]
+
+This dimensionless ratio expresses the mean molecular divergence accumulated between duplication and LUCA relative to that accumulated between LUCA and the sampled extant descendants. Values were expressed as percentages where appropriate. A value of \(R=1\) indicates equal mean molecular divergence across the ancestral and subsequent intervals, independently of their respective durations.
+
+The primary analysis assigned equal weight to each retained terminal sequence. To assess sensitivity to unequal representation of the two paralogous lineages, an alternative denominator was calculated by assigning equal weight to their respective mean descendant distances.
+
+\subsection{Substitution-model comparison and predictive validation}\label{substitution-model-comparison-and-predictive-validation}
+
+To investigate the effect of site-specific amino acid preferences on estimates of deep molecular divergence, each protein alignment was analysed under five substitution-model configurations: the LG amino acid replacement model~\cite{lg} and four site-heterogeneous profile mixture models containing 10, 20, 40 and 60 amino acid frequency profiles (C10, C20, C40 and C60, respectively)~\cite{mixture}.
+
+All configurations used LG exchangeabilities, empirical amino acid frequencies and four discrete-gamma rate categories~\cite{yang}. Each mixture model included an empirical frequency component alongside the published fixed profiles. Branch lengths, mixture proportions and gamma shape were estimated independently for each fit.
+
+Predictive performance was evaluated using three-fold cross-validation over randomly partitioned alignment columns. Model parameters and branch lengths were fitted to training columns, with empirical frequencies calculated exclusively from the training alignment. Held-out likelihoods were evaluated using an independent scaled-pruning implementation~\cite{pruning}, conditional on the trained parameters and shared topology.
+
+For a substitution model \(M\), the aggregate held-out predictive log-likelihood was calculated as
+
+\[
+\mathcal{L}_{\mathrm{CV}}(M)
+=\sum_{k=1}^{3}
+\sum_{s\in H_k}
+\log p(X_s\mid\widehat{\theta}_{M,-k},\mathcal{T}),
+\]
+
+where \(H_k\) denotes the held-out alignment positions in fold \(k\), \(X_s\) is the observed amino acid pattern at site \(s\), \(\widehat{\theta}_{M,-k}\) denotes the model parameters estimated without the held-out subset, and \(\mathcal{T}\) is the shared phylogenetic topology.
+
+Predictive improvement relative to LG was calculated as
+
+\[
+\Delta\mathcal{L}_{\mathrm{CV}}(M)
+=\mathcal{L}_{\mathrm{CV}}(M)
+-\mathcal{L}_{\mathrm{CV}}(\mathrm{LG}).
+\]
+
+The primary substitution model for each protein system was selected according to aggregate held-out predictive performance, favouring the simpler model when the difference was within 0.01 natural log units per alignment site. Final molecular-divergence estimates were obtained from the corresponding whole-alignment fits.
+
+All five substitution-model configurations were retained for comparative analysis, allowing the sensitivity of relative ancestral divergence to model specification to be evaluated independently of the selected primary model.
+
+\subsection{Conditional uncertainty estimation}\label{conditional-uncertainty-estimation}
+
+Sampling uncertainty in relative ancestral divergence was evaluated through resampling of alignment columns with replacement~\cite{felsenstein}. Ancestral and subsequent molecular distances were jointly re-estimated for each resampled alignment, preserving their statistical dependence when calculating the divergence ratio.
+
+For computational tractability, the primary resampling procedure employed conditional likelihood optimisation in which the phylogenetic topology, amino acid frequency profiles, mixture weights, gamma shape parameter and relative descendant branch-length configuration were retained from the corresponding whole-alignment fit. The ancestral connecting edge and a common scale for all remaining branches were jointly reoptimised using likelihood grids, bicubic interpolation and bounded optimisation implemented with NumPy and SciPy~\cite{numpy,scipy,lbfgs}.
+
+For bootstrap replicate \(b\), relative ancestral divergence was calculated as
+
+\[
+R^{(b)}
+=\frac{E^{(b)}}{2D_{\mathrm{post}}^{(b)}}.
+\]
+
+Ten thousand conditional site-resampling replicates were evaluated for each of the five selected protein-model combinations. Additional resampling across the other configurations yielded 98,000 replicates in total. Central 95\% intervals were obtained from the empirical 2.5th and 97.5th percentiles of the resulting distributions.
+
+The conditional optimisation procedure was additionally evaluated against 20 matched EF C60 resamples on the fixed topology, with all branch lengths, mixture weights and gamma shape re-estimated and empirical frequencies recalculated. Numerical interpolation accuracy was assessed against direct likelihood evaluations.
+
+The reported intervals quantify alignment-site sampling uncertainty conditional on the specified substitution model, phylogenetic topology and retained relative descendant branch-length configuration.
+
+\subsection{Phylogenetic and alignment sensitivity analyses}\label{phylogenetic-and-alignment-sensitivity-analyses}
+
+Additional analyses were performed to evaluate the dependence of inferred ancestral divergence on sequence representation, alignment composition, phylogenetic topology and branch-length normalisation.
+
+For the comparative protein systems, alternative fits were evaluated using alignment-occupancy filtering, matched-taxon sampling and local topology optimisation. Matched-taxon analyses restricted the comparison to taxa represented in both paralogous lineages, reducing the influence of asymmetric taxonomic representation on the subsequent-divergence denominator.
+
+Experimental EF-Tu and EF-G structures (PDB: 1EFC, 1FNM and 1DAR)~\cite{pdb,song,laurberg,alkaradaghi} were compared using TM-align~\cite{tmalign}. Residue correspondences supported by both EF-G conformations were projected onto the sequence alignment using BLOSUM62 scoring~\cite{blosum}. A structural core and a more stringent core incorporating higher mapping-support and occupancy thresholds were analysed. Independent EF realignment used MAFFT~\cite{mafft}.
+
+The selected EF model was refitted to structural masks, alternative alignments, occupancy filters, consecutive-region deletions and taxon subsets, including exclusion of flagged terminals. Phylogenetic sensitivity was examined by optimisation on an independently inferred LG topology and C60 searches with and without group constraints. Direct comparison required recovery of the paralogue split and all four expected descendant groups; connecting-edge measurements from discordant trees were retained as separate diagnostics. Full computational specifications and validation are provided in the Supplementary Methods (Table S50).
+
+\subsection{Chronological constraints on ancestral substitution rates}\label{chronological-constraints-on-ancestral-substitution-rates}
+
+The molecular-divergence estimates were subsequently used to calculate the mean ancestral substitution rates required under alternative chronological scenarios. These calculations were performed independently of phylogenetic branch-length estimation.
+
+Let \(T_{\mathrm{dup}}\) denote the age of the ancestral protein duplication and \(T_{\mathrm{LUCA}}\) the age of LUCA, both expressed in billions of years before the present. The duration available for ancestral molecular divergence is
+
+\[
+\Delta T_{\mathrm{anc}}
+=T_{\mathrm{dup}}-T_{\mathrm{LUCA}},
+\]
+
+whereas the duration of subsequent evolution is
+
+\[
+\Delta T_{\mathrm{post}}=T_{\mathrm{LUCA}}.
+\]
+
+The corresponding mean ancestral and subsequent substitution rates are
+
+\[
+\overline{v}_{\mathrm{anc}}
+=\frac{D_{\mathrm{anc}}}
+{T_{\mathrm{dup}}-T_{\mathrm{LUCA}}},
+\]
+
+and
+
+\[
+\overline{v}_{\mathrm{post}}
+=\frac{D_{\mathrm{post}}}{T_{\mathrm{LUCA}}}.
+\]
+
+The required ancestral-to-subsequent substitution-rate ratio, \(A\), is therefore
+
+\[
+A
+=\frac{\overline{v}_{\mathrm{anc}}}
+{\overline{v}_{\mathrm{post}}}
+=R\frac{T_{\mathrm{LUCA}}}
+{T_{\mathrm{dup}}-T_{\mathrm{LUCA}}}.
+\]
+
+This expression quantifies the mean substitution rate required to accommodate the inferred ancestral molecular divergence within a specified evolutionary interval, relative to the subsequent mean rate of the same protein system. It does not require substitution rates to remain constant within either interval.
+
+To account for evolutionary developments preceding protein duplication, an illustrative starting age, \(T_0\), and a pre-duplication delay, \(\tau\), were introduced such that
+
+\[
+T_{\mathrm{dup}}=T_0-\tau.
+\]
+
+Here $\tau$ is expressed in Ga; delays in Myr are divided by 1000. The required rate ratio then becomes
+
+\[
+A(\tau)
+=R\frac{T_{\mathrm{LUCA}}}
+{T_0-\tau-T_{\mathrm{LUCA}}}.
+\]
+
+The zero-delay scenario assigns the entire interval between the illustrative starting age and LUCA to divergence of the duplicated protein lineages. Positive delays progressively reduce this available interval.
+
+An illustrative starting age of 4.33 Ga was used to examine the dependence of rate requirements on alternative LUCA ages and pre-duplication delays. Additional scenarios included a starting age of 4.36 Ga, motivated by proposed early RNA-forming conditions~\cite{benner}, and an upper chronological reference of 4.54 Ga, corresponding approximately to the formation of Earth. These ages were treated as scenario parameters rather than inferred dates of protein emergence.
+
+Joint rate requirements were evaluated across a two-dimensional grid of duplication and LUCA ages at 10 Myr resolution. Chronologically incompatible combinations, for which duplication occurred at or after LUCA, were excluded. Identical rate-ratio thresholds were applied across all five protein systems to facilitate direct comparison.
+
+The relationship was additionally evaluated in its inverse form,
+
+\[
+T_{\mathrm{dup}}
+=T_{\mathrm{LUCA}}
++\frac{RT_{\mathrm{LUCA}}}{A},
+\]
+
+to determine the duplication age required under a specified mean ancestral-to-subsequent substitution-rate ratio. This allowed the chronological compatibility of proposed rate accelerations to be evaluated against the geological age of Earth.
+
+Conditional uncertainty in chronological rate requirements was propagated by applying the corresponding chronological transformation independently to each site-resampled molecular-divergence ratio. Empirical percentile intervals were subsequently calculated for each specified chronological scenario.
+
+\section*{Declarations}
+\textbf{Author Contributions:} Conceptualization, H.M. and A.D.; methodology and software, H.M.; investigation and writing, H.M. and A.D. All authors have read and agreed to the published version of the manuscript.
+
+\textbf{Funding:} This research received no external funding.
+
+\textbf{Institutional Review Board Statement:} Not applicable.
+
+\textbf{Informed Consent Statement:} Not applicable.
+
+\textbf{Data Availability Statement:} All data, analysis code and supplementary materials supporting the findings of this study are available in the accompanying GitHub repository (\url{https://github.com/haziqmoinudeen-git/hadean-clock-communication}), release \href{https://github.com/haziqmoinudeen-git/hadean-clock-communication/releases/tag/v1.0.0}{v1.0.0}. Sources and retrieval information for third-party sequence alignments and phylogenetic inputs are provided in Supplementary Table S20.
+
+\textbf{Conflicts of Interest:} The authors declare no conflicts of interest.
+\begingroup\small\setlength{\parskip}{0pt}\begin{thebibliography}{99}\setlength{\itemsep}{2pt}
+\bibitem{feng} Feng, D.-F., Cho, G. \& Doolittle, R. F. Determining divergence times with a protein clock: Update and reevaluation. PNAS 94, 13028--13033 (1997). \href{https://doi.org/10.1073/pnas.94.24.13028}{doi:10.1073/pnas.94.24.13028}.
+\bibitem{betts} Betts, H. C. et al. Integrated genomic and fossil evidence illuminates life’s early evolution and eukaryote origin. Nature Ecology \& Evolution 2, 1556--1562 (2018). \href{https://doi.org/10.1038/s41559-018-0644-x}{doi:10.1038/s41559-018-0644-x}.
+\bibitem{moody} Moody ERR et al. The nature of the last universal common ancestor and its impact on the early Earth system. Nat Ecol Evol (2024). \href{https://doi.org/10.1038/s41559-024-02461-1}{doi:10.1038/s41559-024-02461-1}.
+\bibitem{patterson} Patterson, C. Age of meteorites and the earth. Geochimica et Cosmochimica Acta 10, 230--237 (1956). \href{https://doi.org/10.1016/0016-7037(56)90036-9}{doi:10.1016/0016-7037(56)90036-9}.
+\bibitem{weiss} Weiss, M. C. et al. The physiology and habitat of the last universal common ancestor. Nature Microbiology 1, 16116 (2016). \href{https://doi.org/10.1038/nmicrobiol.2016.116}{doi:10.1038/nmicrobiol.2016.116}.
+\bibitem{gogarten} Gogarten, J. P. et al. Evolution of the vacuolar H$^+$-ATPase: Implications for the origin of eukaryotes. PNAS 86, 6661--6665 (1989). \href{https://doi.org/10.1073/pnas.86.17.6661}{doi:10.1073/pnas.86.17.6661}.
+\bibitem{iwabe} Iwabe N et al. Evolutionary relationship of archaebacteria, eubacteria, and eukaryotes inferred from phylogenetic trees of duplicated genes. PNAS (1989). \href{https://doi.org/10.1073/pnas.86.23.9355}{doi:10.1073/pnas.86.23.9355}.
+\bibitem{baldauf} Baldauf, S. L., Palmer, J. D. \& Doolittle, W. F. The root of the universal tree and the origin of eukaryotes based on elongation factor phylogeny. PNAS 93, 7749--7754 (1996). \href{https://doi.org/10.1073/pnas.93.15.7749}{doi:10.1073/pnas.93.15.7749}.
+\bibitem{brown} Brown, J. R. \& Doolittle, W. F. Root of the universal tree of life based on ancient aminoacyl-tRNA synthetase gene duplications. PNAS 92, 2441--2445 (1995). \href{https://doi.org/10.1073/pnas.92.7.2441}{doi:10.1073/pnas.92.7.2441}.
+\bibitem{kollman} Kollman, J. M. \& Doolittle, R. F. Determining the relative rates of change for prokaryotic and eukaryotic proteins with anciently duplicated paralogs. Journal of Molecular Evolution 51, 173--181 (2000). \href{https://doi.org/10.1007/s002390010078}{doi:10.1007/s002390010078}.
+\bibitem{le2008} Le, S. Q., Lartillot, N. \& Gascuel, O. Phylogenetic mixture models for proteins. Philosophical Transactions of the Royal Society B 363, 3965--3976 (2008). \href{https://doi.org/10.1098/rstb.2008.0180}{doi:10.1098/rstb.2008.0180}.
+\bibitem{lartillot} Lartillot, N. \& Philippe, H. A Bayesian mixture model for across-site heterogeneities in the amino-acid replacement process. Molecular Biology and Evolution 21, 1095--1109 (2004). \href{https://doi.org/10.1093/molbev/msh112}{doi:10.1093/molbev/msh112}.
+\bibitem{mixture} Le, S. Q., Gascuel, O. \& Lartillot, N. Empirical profile mixture models for phylogenetic reconstruction. Bioinformatics 24, 2317--2323 (2008). \href{https://doi.org/10.1093/bioinformatics/btn445}{doi:10.1093/bioinformatics/btn445}.
+\bibitem{lartillot2007} Lartillot, N., Brinkmann, H. \& Philippe, H. Suppression of long-branch attraction artefacts in the animal phylogeny using a site-heterogeneous model. BMC Evolutionary Biology 7 (Suppl. 1), S4 (2007). \href{https://doi.org/10.1186/1471-2148-7-S1-S4}{doi:10.1186/1471-2148-7-S1-S4}.
+\bibitem{lynch} Lynch M et al. Genetic drift, selection and the evolution of the mutation rate. Nat Rev Genet (2016). \href{https://doi.org/10.1038/nrg.2016.104}{doi:10.1038/nrg.2016.104}.
+\bibitem{eigen} Eigen M. Selforganization of matter and the evolution of biological macromolecules. Naturwissenschaften (1971). \href{https://doi.org/10.1007/BF00623322}{doi:10.1007/BF00623322}.
+\bibitem{gerrish} Gerrish PJ et al. Genomic mutation rates that neutralize adaptive evolution and natural selection. J R Soc Interface (2013). \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC4043167/}{Full text}.
+\bibitem{voordeckers} Voordeckers K et al. Reconstruction of ancestral metabolic enzymes reveals molecular mechanisms underlying evolutionary innovation through gene duplication. PLoS Biol (2012). \href{https://doi.org/10.1371/journal.pbio.1001446}{doi:10.1371/journal.pbio.1001446}.
+\bibitem{povolotskaya} Povolotskaya IS, Kondrashov FA. Sequence space and the ongoing expansion of the protein universe. Nature 465, 922--926 (2010). \href{https://doi.org/10.1038/nature09105}{doi:10.1038/nature09105}.
+\bibitem{gaucher} Gaucher EA et al. Inferring the palaeoenvironment of ancient bacteria on the basis of resurrected proteins. Nature (2003). \href{https://doi.org/10.1038/nature01977}{doi:10.1038/nature01977}.
+\bibitem{okafor} Okafor CD et al. Structural and dynamics comparison of thermostability in ancient, modern, and consensus elongation factor Tus. Structure (2018). \href{https://pubmed.ncbi.nlm.nih.gov/29276038/}{PubMed}.
+\bibitem{ortlund} Ortlund EA et al. Crystal structure of an ancient protein: evolution by conformational epistasis. Science (2007). \href{https://doi.org/10.1126/science.1142819}{doi:10.1126/science.1142819}.
+\bibitem{hutchison} Hutchison CA III et al. Design and synthesis of a minimal bacterial genome. Science (2016). \href{https://doi.org/10.1126/science.aad6253}{doi:10.1126/science.aad6253}.
+\bibitem{gibson} Gibson B et al. The distribution of bacterial doubling times in the wild. Proc R Soc B (2018). \href{https://doi.org/10.1098/rspb.2018.0789}{doi:10.1098/rspb.2018.0789}.
+\bibitem{hoehler} Hoehler TM, Jørgensen BB. Microbial life under extreme energy limitation. Nat Rev Microbiol (2013). \href{https://doi.org/10.1038/nrmicro2939}{doi:10.1038/nrmicro2939}.
+\bibitem{iqtree} Nguyen LT et al. IQ-TREE: a fast and effective stochastic algorithm for estimating maximum-likelihood phylogenies. Mol Biol Evol (2015). \href{https://doi.org/10.1093/molbev/msu300}{doi:10.1093/molbev/msu300}.
+\bibitem{biopython} Cock PJA et al. Biopython: freely available Python tools for computational molecular biology and bioinformatics. Bioinformatics 25, 1422--1423 (2009). \href{https://doi.org/10.1093/bioinformatics/btp163}{doi:10.1093/bioinformatics/btp163}.
+\bibitem{lg} Le SQ, Gascuel O. An improved general amino acid replacement matrix. Mol Biol Evol (2008). \href{https://doi.org/10.1093/molbev/msn067}{doi:10.1093/molbev/msn067}.
+\bibitem{yang} Yang Z. Maximum likelihood phylogenetic estimation from DNA sequences with variable rates over sites: approximate methods. J Mol Evol (1994). \href{https://doi.org/10.1007/BF00160154}{doi:10.1007/BF00160154}.
+\bibitem{pruning} Felsenstein J. Evolutionary trees from DNA sequences: a maximum likelihood approach. J Mol Evol 17, 368--376 (1981). \href{https://doi.org/10.1007/BF01734359}{doi:10.1007/BF01734359}.
+\bibitem{felsenstein} Felsenstein J. Confidence limits on phylogenies: an approach using the bootstrap. Evolution 39, 783--791 (1985). \href{https://doi.org/10.1111/j.1558-5646.1985.tb00420.x}{doi:10.1111/j.1558-5646.1985.tb00420.x}.
+\bibitem{numpy} Harris CR et al. Array programming with NumPy. Nature 585, 357--362 (2020). \href{https://doi.org/10.1038/s41586-020-2649-2}{doi:10.1038/s41586-020-2649-2}.
+\bibitem{scipy} Virtanen P et al. SciPy 1.0: fundamental algorithms for scientific computing in Python. Nat Methods 17, 261--272 (2020). \href{https://doi.org/10.1038/s41592-019-0686-2}{doi:10.1038/s41592-019-0686-2}.
+\bibitem{lbfgs} Byrd RH, Lu P, Nocedal J, Zhu C. A limited memory algorithm for bound constrained optimization. SIAM J Sci Comput 16, 1190--1208 (1995). \href{https://doi.org/10.1137/0916069}{doi:10.1137/0916069}.
+\bibitem{pdb} Berman HM et al. The Protein Data Bank. Nucleic Acids Res 28, 235--242 (2000). \href{https://doi.org/10.1093/nar/28.1.235}{doi:10.1093/nar/28.1.235}.
+\bibitem{song} Song H et al. Crystal structure of intact elongation factor EF-Tu from Escherichia coli in GDP conformation at 2.05 Å resolution. J Mol Biol 285, 1245--1256 (1999). \href{https://doi.org/10.1006/jmbi.1998.2387}{doi:10.1006/jmbi.1998.2387}.
+\bibitem{laurberg} Laurberg M et al. Structure of a mutant EF-G reveals domain III and possibly the fusidic acid binding site. J Mol Biol 303, 593--603 (2000). \href{https://doi.org/10.1006/jmbi.2000.4168}{doi:10.1006/jmbi.2000.4168}.
+\bibitem{alkaradaghi} Al-Karadaghi S et al. The structure of elongation factor G in complex with GDP: conformational flexibility and nucleotide exchange. Structure 4, 555--565 (1996). \href{https://doi.org/10.1016/S0969-2126(96)00061-5}{doi:10.1016/S0969-2126(96)00061-5}.
+\bibitem{tmalign} Zhang Y, Skolnick J. TM-align: a protein structure alignment algorithm based on the TM-score. Nucleic Acids Res 33, 2302--2309 (2005). \href{https://doi.org/10.1093/nar/gki524}{doi:10.1093/nar/gki524}.
+\bibitem{blosum} Henikoff S, Henikoff JG. Amino acid substitution matrices from protein blocks. PNAS 89, 10915--10919 (1992). \href{https://doi.org/10.1073/pnas.89.22.10915}{doi:10.1073/pnas.89.22.10915}.
+\bibitem{mafft} Katoh K, Misawa K, Kuma K, Miyata T. MAFFT: a novel method for rapid multiple sequence alignment based on fast Fourier transform. Nucleic Acids Res 30, 3059--3066 (2002). \href{https://doi.org/10.1093/nar/gkf436}{doi:10.1093/nar/gkf436}.
+\bibitem{benner} Benner SA et al. When did life likely emerge on Earth in an RNA-first process? ChemSystemsChem (2020). \href{https://doi.org/10.1002/syst.201900035}{doi:10.1002/syst.201900035}.
+\end{thebibliography}\endgroup
+\end{document}

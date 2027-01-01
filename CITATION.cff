@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript and identify the software commit used for your analysis."
+title: "Ancient protein duplications constrain the tempo of pre-LUCA evolution"
+type: software
+authors:
+  - family-names: Moinudeen
+    given-names: Haziq
+    affiliation: UCL Elizabeth Garrett Anderson Institute for Women’s Health
+  - family-names: Duygu
+    given-names: Alp
+    affiliation: UCL Department of Chemistry
+    email: alp.duygu.25@ucl.ac.uk
+license: MIT
+version: 1.0.0
+repository-code: "https://github.com/haziqmoinudeen-git/hadean-clock-communication"
+url: "https://github.com/haziqmoinudeen-git/hadean-clock-communication/releases/tag/v1.0.0"

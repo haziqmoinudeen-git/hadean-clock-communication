@@ -1,0 +1,13 @@
+external/
+__pycache__/
+*.pyc
+.venv*/
+.~lock*
+.DS_Store
+*.zip
+results/summary.json
+manuscript/*.aux
+manuscript/*.log
+manuscript/*.out
+*.fls
+*.fdb_latexmk
