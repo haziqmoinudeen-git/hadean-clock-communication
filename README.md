@@ -1,4 +1,4 @@
-# Ancient protein duplications constrain the tempo of pre-LUCA evolution
+# Deep ancestral protein divergences reveal rate requirements for Hadean evolution
 
 **HADEAN CLOCK** &nbsp; · &nbsp; Haziq Moinudeen · Alp Duygu<br>
 University College London
@@ -66,7 +66,7 @@ Follow the [input records](data/README.md) and [tree index](03_PHYLOGENETICS/REA
 ```bibtex
 @unpublished{MoinudeenDuyguHadeanClock,
   author = {Moinudeen, Haziq and Duygu, Alp},
-  title  = {Ancient protein duplications constrain the tempo of pre-{LUCA} evolution},
+  title  = {Deep ancestral protein divergences reveal rate requirements for {Hadean} evolution},
   year   = {2027},
   url    = {https://github.com/haziqmoinudeen-git/hadean-clock-communication/releases/tag/v1.0.0},
   note   = {Preprint manuscript, University College London}

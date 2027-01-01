@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the accompanying manuscript and identify the software commit used for your analysis."
-title: "Ancient protein duplications constrain the tempo of pre-LUCA evolution"
+title: "Deep ancestral protein divergences reveal rate requirements for Hadean evolution"
 type: software
 authors:
   - family-names: Moinudeen

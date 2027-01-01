@@ -56,7 +56,7 @@ def extend():
     key['crucial']=json.loads(primary.to_json(orient='records',double_precision=15))
     key['panelSources']={v.stem:str(v) for v in Path('figures/source_data').glob('*.tsv') if v.stem!='2Brefs'}
     key['uncertaintyDesign']={'profile':'S35 conditional two-length site fits, fixed likelihood nuisance parameters and within-copy shape','pairedControls':'S39, 20 independent EF free branch/profile IQ-TREE fits','conditional_draws':len(b),'source_tables':'S35–S40','assumedDates':'S29','selection':'S33'}
-    key['projectTitle']='Ancient protein duplications constrain the tempo of pre-LUCA evolution'
+    key['projectTitle']='Deep ancestral protein divergences reveal rate requirements for Hadean evolution'
     Path('results/summary.json').write_text(json.dumps(key,allow_nan=False,ensure_ascii=False,separators=(',',':'),default=lambda v:None))
 if __name__=='__main__':
     extend()
